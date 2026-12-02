@@ -1,0 +1,15 @@
+=== LAB 18 Smoke Run (Starter Template) ===
+[M1 Delete Visibility]  batch_saw_delete=False | tombstones=1
+[M2 Outbox Atomic]      committed=True
+[M3 Crash & Replay]     merge_matches_golden=True | append_corrupted=True
+    merge  no crash (golden): rows= 5 | total_cod_vnd= 2,650,000 | sha256=f5f296713454475e...
+    merge  crash + replay   : rows= 5 | total_cod_vnd= 2,650,000 | sha256=f5f296713454475e...
+    append no crash         : rows=12 | total_cod_vnd= 7,850,000 | sha256=36500a95a427a657...
+    append crash + replay   : rows=16 | total_cod_vnd=10,900,000 | sha256=dee53df504e0ee3a...
+    replay_extra_rows=4
+[M4 Slot Hygiene]       alert_triggered=True | lag_after_hb=0
+[M5 Schema BACKWARD]    v1_compatible=True
+    v2_additive_with_default: compatible=True | version=2 | breaking=[] | reasons=[]
+    v3_breaking_required_no_default: compatible=False | version=None | breaking=['customs_clearance_code'] | reasons=["new required field 'customs_clearance_code' has no default; old records cannot be read"]
+    v4_breaking_type_change: compatible=False | version=None | breaking=['cod_amount_vnd'] | reasons=["field 'cod_amount_vnd' changed type int -> string; old values no longer match"]
+Smoke run finished without crashing.

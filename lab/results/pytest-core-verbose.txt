@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-8.4.2, pluggy-1.7.0 -- D:\thuVien\python\python.exe
+rootdir: D:\AI\code\K5-L3L4-Track2-Day18-Data-Pipelines
+configfile: lab\config\pytest.ini
+plugins: platformdirs-4.14.5, anyio-4.16.0, langsmith-0.14.17, asyncio-1.5.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 10 items
+
+lab/tests/autograder/test_lab.py::test_m1_batch_misses_hard_delete_and_intermediate_state PASSED [ 10%]
+lab/tests/autograder/test_lab.py::test_m1_cdc_captures_delete_tombstone_and_intermediate_hops PASSED [ 20%]
+lab/tests/autograder/test_lab.py::test_m2_outbox_atomic_commit_writes_both_tables PASSED [ 30%]
+lab/tests/autograder/test_lab.py::test_m2_outbox_rolls_back_both_on_failure_preventing_dual_write PASSED [ 40%]
+lab/tests/autograder/test_lab.py::test_m2_outbox_router_keys_by_aggregateid_for_partition_ordering PASSED [ 50%]
+lab/tests/autograder/test_lab.py::test_m3_crash_and_replay_merge_sink_matches_golden_checksum PASSED [ 60%]
+lab/tests/autograder/test_lab.py::test_m3_crash_and_replay_detects_append_sink_corruption PASSED [ 70%]
+lab/tests/autograder/test_lab.py::test_m4_slot_hygiene_alerts_on_wal_growth_and_recovers PASSED [ 80%]
+lab/tests/autograder/test_lab.py::test_m5_schema_backward_accepts_additive_column_with_default PASSED [ 90%]
+lab/tests/autograder/test_lab.py::test_m5_schema_backward_rejects_required_column_without_default_and_type_change PASSED [100%]
+
+============================= 10 passed in 0.12s ==============================
